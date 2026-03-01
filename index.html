@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>AI Attack-Defense</title>
+    <style>
+        body {
+            background: black;
+            color: lime;
+            font-family: monospace;
+            padding: 20px;
+        }
+        #output {
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h2>AI Attack vs Defense Simulation</h2>
+    <div id="output"></div>
+
+    <script>
+        const { spawn } = require("child_process");
+
+        const outputDiv = document.getElementById("output");
+
+        const process = spawn("node", ["main.js"]);
+
+        process.stdout.on("data", (data) => {
+            outputDiv.textContent += data.toString();
+        });
+
+        process.stderr.on("data", (data) => {
+            outputDiv.textContent += data.toString();
+        });
+    </script>
+</body>
+</html>
